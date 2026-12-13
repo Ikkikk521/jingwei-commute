@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="经纬 · 城市通勤与校园减碳实验室：全国主要城市通勤数据洞察与云南高校绿色出行交互分析。">
+  <title>经纬 · 城市通勤与校园减碳实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310251f'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d8f07b' stroke-width='3'/%3E%3Cpath d='M14 32h36M32 14c7 6 7 30 0 36M32 14c-7 6-7 30 0 36' fill='none' stroke='%23f4f1e8' stroke-width='2'/%3E%3Ccircle cx='42' cy='24' r='3.5' fill='%23e3b15b'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/data/dashboard.json" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="boot" id="boot">
+    <div class="boot-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="20"></circle>
+        <path d="M10 32h44M32 10c9 7 9 37 0 44M32 10c-9 7-9 37 0 44"></path>
+        <circle class="boot-dot" cx="45" cy="20" r="4"></circle>
+      </svg>
+    </div>
+    <div class="boot-copy">
+      <strong>经纬</strong>
+      <span>正在校准城市脉搏…</span>
+    </div>
+    <div class="boot-track"><i></i></div>
+  </div>
+
+  <div class="app" id="app" aria-hidden="true">
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/national" data-route-link="national" aria-label="经纬首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="20"></circle>
+            <path d="M10 32h44M32 10c9 7 9 37 0 44M32 10c-9 7-9 37 0 44"></path>
+            <circle class="brand-dot" cx="45" cy="20" r="3.6"></circle>
+          </svg>
+        </span>
+        <span class="brand-type">
+          <strong>经纬</strong>
+          <em>URBAN PULSE</em>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <div class="nav-label">工作台</div>
+        <a href="#/national" class="nav-item" data-route-link="national">
+          <span class="nav-icon" data-icon="compass"></span><span>全国洞察</span>
+        </a>
+        <a href="#/cities" class="nav-item" data-route-link="cities">
+          <span class="nav-icon" data-icon="grid"></span><span>城市图谱</span>
+        </a>
+        <a href="#/model" class="nav-item" data-route-link="model">
+          <span class="nav-icon" data-icon="flask"></span><span>模型实验室</span>
+        </a>
+        <div class="nav-label nav-label-spaced">专题</div>
+        <a href="#/yunnan" class="nav-item" data-route-link="yunnan">
+          <span class="nav-icon" data-icon="leaf"></span><span>云南高校</span>
+          <span class="nav-badge">减碳</span>
+        </a>
+        <a href="#/architecture" class="nav-item" data-route-link="architecture">
+          <span class="nav-icon" data-icon="layers"></span><span>系统架构</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="data-health">
+          <div class="health-head"><span class="health-dot"></span><span>数据连接正常</span></div>
+          <div class="health-meta"><span id="side-city-count">100</span> 城 · <span id="side-updated">年度截面</span></div>
+          <div class="health-bar"><i style="width:96%"></i></div>
+        </div>
+        <div class="sidebar-credit">
+          <span>数据科学工作台</span>
+          <span>v1.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开导航" data-icon="menu"></button>
+          <div class="crumb" aria-label="当前位置">
+            <span id="crumb-section">工作台</span>
+            <span class="crumb-sep">/</span>
+            <strong id="crumb-page">全国洞察</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="search-trigger" id="search-trigger" aria-label="搜索城市">
+            <span data-icon="search"></span>
+            <span>搜索城市、省份或指标</span>
+            <kbd>⌘ K</kbd>
+          </button>
+          <a class="btn btn-ghost hide-sm" href="/api/export/cities.csv" download>
+            <span data-icon="download"></span><span>导出数据</span>
+          </a>
+          <div class="status-pill" title="本地静态数据与模型服务已加载">
+            <i></i><span>在线</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1"></main>
+
+      <footer class="footer">
+        <div>
+          <strong>经纬 · 城市通勤与校园减碳实验室</strong>
+          <span>城市年度截面数据 × 第三轮 25 折模型评估 × 云南高校绿色出行专题</span>
+        </div>
+        <div class="footer-meta">
+          <span id="footer-generated">数据载入中</span>
+          <span class="footer-dot"></span>
+          <span>仅供研究与教学展示</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="drawer-root"></div>
+  <div id="command-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">本系统需要启用 JavaScript 才能展示交互式图表。</div>
+  </noscript>
+
+  <script src="/static/vendor/echarts.min.js"></script>
+  <script src="/static/js/core.js"></script>
+  <script src="/static/js/views-national.js"></script>
+  <script src="/static/js/views-cities.js"></script>
+  <script src="/static/js/views-model.js"></script>
+  <script src="/static/js/views-yunnan.js"></script>
+  <script src="/static/js/views-architecture.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
